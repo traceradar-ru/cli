@@ -1,6 +1,6 @@
 {
   "name": "@traceradar/cli",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Командная строка Трейс Радара: серверы, инциденты, страницы статуса и heartbeat из терминала и CI",
   "keywords": [
     "traceradar",
