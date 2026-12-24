@@ -1,0 +1,52 @@
+{
+  "name": "@traceradar/cli",
+  "version": "0.1.0",
+  "description": "Командная строка Трейс Радара: серверы, инциденты, страницы статуса и heartbeat из терминала и CI",
+  "keywords": [
+    "traceradar",
+    "monitoring",
+    "uptime",
+    "heartbeat",
+    "cron",
+    "status-page",
+    "cli"
+  ],
+  "homepage": "https://traceradar.ru",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/traceradar-ru/cli.git"
+  },
+  "bugs": {
+    "url": "https://github.com/traceradar-ru/cli/issues"
+  },
+  "license": "MIT",
+  "author": "Трейс Радар (https://traceradar.ru)",
+  "type": "module",
+  "bin": {
+    "traceradar": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "README.en.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "clean": "node -e \"for (const d of ['dist', '.test-build']) fs.rmSync(d, { recursive: true, force: true })\"",
+    "typecheck": "tsc -p tsconfig.test.json --noEmit",
+    "test": "node -e \"fs.rmSync('.test-build', { recursive: true, force: true })\" && tsc -p tsconfig.test.json && node --test \".test-build/test/*.test.js\"",
+    "build": "npm run clean && tsc -p tsconfig.json",
+    "check": "npm run typecheck && npm run test && npm run build",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^7.1.2"
+  }
+}
