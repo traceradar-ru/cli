@@ -119,7 +119,7 @@ Common flags: `--json`, `--debug` (requests without the key), `--yes` (required 
 
 ## Security
 
-The key is stored in `~/.config/traceradar/config.json` with mode `0600` (`%APPDATA%\traceradar` on Windows). It is never accepted as an argument or printed, and it is sent only to the API address, without following redirects. Report vulnerabilities to admin@traceradar.ru, see [SECURITY.md](SECURITY.md).
+The key is stored in `~/.config/traceradar/config.json` with mode `0600` (`%APPDATA%\traceradar` on Windows). It is never accepted as an argument or printed, and it is sent only to the API address, without following redirects. Report vulnerabilities to info@traceradar.ru, see [SECURITY.md](SECURITY.md).
 
 ## License
 

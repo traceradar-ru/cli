@@ -502,7 +502,7 @@ traceradar servers list --json | jq -r '.servers[] | select(.status == "down") |
 - **Чужие pull request.** Файл `traceradar.json` может ссылаться на любую переменную окружения, а `apply` отправит её значение в настройки проверки. Не передавайте секреты сборкам из непроверенных форков.
 - **Утечка.** Отзовите ключ в кабинете, в разделе **API**: он перестанет работать сразу.
 
-Об уязвимостях пишите на admin@traceradar.ru — подробнее в [SECURITY.md](SECURITY.md).
+Об уязвимостях пишите на info@traceradar.ru — подробнее в [SECURITY.md](SECURITY.md).
 
 ## Разработка
 

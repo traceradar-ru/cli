@@ -2,7 +2,7 @@
 
 ## Как сообщить об уязвимости
 
-Напишите на **admin@traceradar.ru** с темой «Уязвимость: CLI». Не создавайте публичный issue, пока исправление не вышло.
+Напишите на **info@traceradar.ru** с темой «Уязвимость: CLI». Не создавайте публичный issue, пока исправление не вышло.
 
 Укажите версию (`traceradar --version`), систему, шаги для повторения и чем это опасно. Настоящие ключи API и адреса
 heartbeat не присылайте. Если ключ мог утечь, отзовите его в кабинете, в разделе **API**.
@@ -17,4 +17,4 @@ heartbeat не присылайте. Если ключ мог утечь, отз
 
 ---
 
-**English.** Report vulnerabilities privately to **admin@traceradar.ru**. Please do not open a public issue or send real API keys.
+**English.** Report vulnerabilities privately to **info@traceradar.ru**. Please do not open a public issue or send real API keys.
