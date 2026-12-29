@@ -24,7 +24,7 @@ const NUMBER = '01a2f1c4-7b2e-7c1a-9d3e-5f6a7b8c9d01'
 test('список адресов совпадает со спецификацией', () => {
   const ours = Object.values(operations).map(([m, p]) => `${m} ${p}`).sort()
   assert.deepEqual(ours, ops.map((o) => o.key).sort())
-  assert.equal(ours.length, 45)
+  assert.equal(ours.length, 46)
 })
 
 test('поля сервера совпадают со спецификацией', () => {
@@ -72,6 +72,7 @@ const COMMANDS: string[][] = [
   ['incidents', 'postmortem', A, 'Причина найдена'],
   ['incidents', 'postmortem', A, '--clear'],
   ['incidents', 'resolve', A],
+  ['incidents', 'analyze', A],
   ['incidents', 'delete', A, '--yes'],
   ['incidents', 'screenshot', A, B, '-o', join(dir, 'shot.jpg')],
   ['status-pages', 'list'],
@@ -102,6 +103,7 @@ const COMMANDS: string[][] = [
   ['calls', 'list'],
   ['calls', 'log', '--page', '1', '--per-page', '10'],
   ['calls', 'settings', '--attempts', '3'],
+  ['calls', 'settings', '--mode', 'all'],
   ['calls', 'order', B, A],
   ['calls', 'add', '+7 916 555-12-34', '--user', A, '--days', '1-5,7', '--from', '09:00', '--to', '21:00', '--server', B, '--delay', '3'],
   ['calls', 'update', NUMBER, '--no-enabled', '--all-servers'],

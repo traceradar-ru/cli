@@ -251,6 +251,18 @@ const resolve: Command = {
   },
 }
 
+const analyze: Command = {
+  name: 'analyze',
+  summary: 'Попросить разбор Трейс AI',
+  args: ['<id>'],
+  details: 'Новые инциденты разбираются сами. Просить нужно, если разбора нет, он не получился или с тех пор что-то изменилось: до пяти раз на инцидент.',
+  async run(ctx, a) {
+    const incident = a.id(0)
+    const r = await ctx.api.call('analyzeIncident', { path: { incident } })
+    ctx.out(r, () => `Разбор готовится, обычно до минуты. Готовый — в поле analysis: traceradar incidents get ${incident} --json`)
+  },
+}
+
 const remove: Command = {
   name: 'delete',
   summary: 'Удалить завершённый инцидент',
@@ -293,5 +305,5 @@ const screenshot: Command = {
 export const incidents: Command = {
   name: 'incidents',
   summary: 'Инциденты: список, история, комментарии, закрытие',
-  commands: [list, get, summary, comment, assign, falsePositive, postmortem, resolve, screenshot, remove],
+  commands: [list, get, summary, comment, assign, falsePositive, postmortem, resolve, analyze, screenshot, remove],
 }

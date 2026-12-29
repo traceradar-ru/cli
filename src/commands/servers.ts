@@ -9,11 +9,11 @@ import { clean, duration, facts, plural, table, when, type Cell } from '../outpu
 import { resolveRef, showValue } from '../plan.js'
 import { incidentTable } from './incidents.js'
 
-export const STATUS: Record<string, string> = { up: 'работает', down: 'сбой', pending: 'ждёт проверки', paused: 'на паузе' }
+export const STATUS: Record<string, string> = { up: 'работает', problem: 'есть проблема', down: 'сбой', pending: 'ждёт проверки', paused: 'на паузе' }
 
 export function statusCell(ctx: Context, s: Json): Cell {
   const { green, red, yellow, dim } = ctx.pal
-  const paint = { up: green, down: red, pending: dim, paused: yellow }[String(s['status'])]
+  const paint = { up: green, problem: yellow, down: red, pending: dim, paused: yellow }[String(s['status'])]
   return { text: STATUS[s['status']] ?? s['status'], paint }
 }
 

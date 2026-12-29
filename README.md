@@ -380,6 +380,7 @@ monitoring:
 | `traceradar incidents false-positive <id>` | отметить ложным; `--undo` — снять отметку |
 | `traceradar incidents postmortem <id> [текст]` | записать разбор; `--clear` — убрать |
 | `traceradar incidents resolve <id>` | закрыть идущий инцидент |
+| `traceradar incidents analyze <id>` | попросить разбор Трейс AI |
 | `traceradar incidents screenshot <id> [регион]` | сохранить снимок страницы в момент сбоя |
 | `traceradar incidents delete <id>` | удалить завершённый инцидент |
 
@@ -438,7 +439,7 @@ traceradar status-pages reports create PAGE_ID --kind maintenance --title "Об�
 | `traceradar notifications rule <правило>` | `--on`, `--off`, `--all` или `--channel` |
 | `traceradar calls list` | номера, порядок и настройки звонков |
 | `traceradar calls log` | журнал звонков |
-| `traceradar calls settings` | `--attempts`, `--off-hours` |
+| `traceradar calls settings` | `--mode chain` — по кругу, до первого ответа, `--mode all` — всем сразу; `--attempts`, `--off-hours` |
 | `traceradar calls order <id…>` | порядок обзвона: все номера проекта |
 | `traceradar calls add <телефон>` | добавить номер |
 | `traceradar calls update <id>` | изменить номер или расписание |

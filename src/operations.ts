@@ -16,6 +16,7 @@ export const operations = {
   deleteIncident: ['DELETE', '/incidents/{incident}'],
   incidentScreenshot: ['GET', '/incidents/{incident}/screenshots/{region}'],
   commentIncident: ['POST', '/incidents/{incident}/comments'],
+  analyzeIncident: ['POST', '/incidents/{incident}/analysis'],
   assignIncident: ['PUT', '/incidents/{incident}/assignee'],
   markFalsePositive: ['PUT', '/incidents/{incident}/false-positive'],
   writePostmortem: ['PUT', '/incidents/{incident}/postmortem'],

@@ -43,7 +43,7 @@ test('--version', async () => {
 test('автодополнение', async () => {
   assert.deepEqual(complete(root, ['ser']), ['servers'])
   assert.deepEqual(complete(root, ['servers', 're']), ['resume', 'report', 'regions'])
-  assert.deepEqual(complete(root, ['servers', 'list', '--status', '']), ['up', 'down', 'pending', 'paused'])
+  assert.deepEqual(complete(root, ['servers', 'list', '--status', '']), ['up', 'problem', 'down', 'pending', 'paused'])
   assert.deepEqual(complete(root, ['servers', 'add', '--ssl']), ['--ssl-check'])
   assert.deepEqual(complete(root, ['heartbeat', 'run', 'x', '--', 'l']), [])
   for (const s of ['bash', 'zsh', 'fish']) assert.match((await run(undefined, ['completion', s])).out, /traceradar __complete/)

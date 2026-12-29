@@ -37,7 +37,7 @@ const list: Command = {
       [
         ...(r.enabled && r.plan_allowed ? [] : [r.enabled ? 'Звонков нет в тарифе проекта.' : 'Звонки на сервисе сейчас не работают.']),
         r.numbers.length ? numberTable(ctx, r.numbers) : 'Номеров нет.',
-        `Кругов обзвона: ${r.settings.attempts}. Сбой вне окна номера: ${r.settings.off_hours === 'defer' ? 'позвонить в начале окна' : 'не звонить'}.` +
+        `${r.settings.mode === 'all' ? `Звоним всем сразу, попыток каждому: ${r.settings.attempts}` : `Звоним по кругу, кругов обзвона: ${r.settings.attempts}`}. Сбой вне окна номера: ${r.settings.off_hours === 'defer' ? 'позвонить в начале окна' : 'не звонить'}.` +
           (r.service_numbers.length ? `\nЗвоним с номеров: ${r.service_numbers.map((n: string) => `+${clean(n)}`).join(', ')}.` : ''),
       ].join('\n\n'),
     )
@@ -61,24 +61,26 @@ const log: Command = {
         { text: c['answered'] ? 'ответили' : c['error'] || c['status'], paint: c['answered'] ? ctx.pal.green : undefined },
         `${c['duration']} с`,
       ])
-      return `${table(['Когда', 'О чём', 'Сервер', 'Телефон', 'Круг', 'Итог', 'Длился'], rows, ctx.pal)}\n\n${pageLine(r)}`
+      return `${table(['Когда', 'О чём', 'Сервер', 'Телефон', 'Попытка', 'Итог', 'Длился'], rows, ctx.pal)}\n\n${pageLine(r)}`
     })
   },
 }
 
 const settings: Command = {
   name: 'settings',
-  summary: 'Изменить число кругов и звонки вне окна',
+  summary: 'Изменить, кому звонить, число попыток и звонки вне окна',
   options: {
-    attempts: { desc: 'кругов обзвона, 1–10', value: 'N' },
+    mode: { desc: 'кому звонить: chain — по кругу, до первого ответа, all — всем сразу', value: 'режим', choices: ['chain', 'all'] },
+    attempts: { desc: 'кругов обзвона или попыток каждому номеру, 1–10', value: 'N' },
     'off-hours': { desc: 'сбой вне окна номера: defer — позвонить в начале окна, skip — не звонить', value: 'режим', choices: ['defer', 'skip'] },
   },
   async run(ctx, a) {
+    const mode = a.str('mode')
     const attempts = a.int('attempts', 1, 10)
     const off = a.str('off-hours')
-    if (attempts === undefined && off === undefined) throw new UsageError('Укажите --attempts или --off-hours')
+    if (mode === undefined && attempts === undefined && off === undefined) throw new UsageError('Укажите --mode, --attempts или --off-hours')
     const cur = (await ctx.api.call('getCalls')).settings
-    const r = await ctx.api.call('callsSettings', { body: { attempts: attempts ?? cur.attempts, off_hours: off ?? cur.off_hours, version: cur.version } })
+    const r = await ctx.api.call('callsSettings', { body: { mode: mode ?? cur.mode, attempts: attempts ?? cur.attempts, off_hours: off ?? cur.off_hours, version: cur.version } })
     ctx.out(r, () => 'Настройки звонков изменены.')
   },
 }

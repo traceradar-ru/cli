@@ -85,7 +85,7 @@ Every command has `--help`.
 | `traceradar export`, `diff`, `apply` | servers as code |
 | `traceradar heartbeat run`, `heartbeat ping`, `heartbeat start`, `heartbeat fail` | heartbeat signals |
 | `traceradar incidents list`, `incidents get`, `incidents summary` | read incidents |
-| `traceradar incidents comment`, `incidents assign`, `incidents false-positive`, `incidents postmortem`, `incidents resolve`, `incidents delete` | work with incidents |
+| `traceradar incidents comment`, `incidents assign`, `incidents false-positive`, `incidents postmortem`, `incidents resolve`, `incidents analyze`, `incidents delete` | work with incidents |
 | `traceradar incidents screenshot` | save the page screenshot taken at failure |
 | `traceradar status-pages list`, `status-pages get`, `status-pages publish`, `status-pages unpublish` | status pages |
 | `traceradar status-pages reports list`, `status-pages reports get`, `status-pages reports create`, `status-pages reports add-update`, `status-pages reports update`, `status-pages reports delete` | incident and maintenance reports; `create` and `add-update` email subscribers unless `--no-notify` is set |
